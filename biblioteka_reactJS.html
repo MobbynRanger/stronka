@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteki JS</title>
+    <link rel="stylesheet" href="styl4.css">
+    <script src="jquery.js"></script>
+    <script src="skrypt.js"></script>
+</head>
+<body>
+    <header><h1>Biblioteka reactJS</h1></header>
+    <main id="kontener">
+        <section id="lewy">
+                <h3>Edytor Wizualny</h3>
+                Zaokrąglenie tabeli:<br>
+                <input type="number" id="zaokr_tabeli" placeholder="%" oninput="tabela()"><br><br>
+                Zmiana kolorów sekcji:<br>
+
+                <button type="button" id="pomaranczowy">Pomarańczowy</button>
+                <button type="button" id="brazowy">Brązowy</button>
+                <button type="button" id="czerwony">Czerwony</button><br><br>
+
+                Zmiana wyglądu tabeli:<br>
+                <select id="wyglad" oninput="wyglad_tabeli()">
+                    <option id="ciagla" value="solid">ciągła</option>
+                    <option id="kreskowana" value="dashed">kreskowana</option>
+                    <option id="kropkowana" value="dotted">kropkowana</option>
+                </select>
+        </section>
+
+        <section id="srodek">
+                <table id="tabelka">
+                    <th colspan="2">Krótki opis</th>
+                    <tr>
+                        <td>Twórca i status</td>
+                        <td>Stworzony przez Facebooka (Meta). Jest obecnie najpopularniejszym narzędziem JS na świecie</td>
+                    </tr>
+                    <tr>
+                        <td>Virtual DOM</td>
+                        <td>Używa "wirtualnej" kopii strony, co pozwala na błyskawiczne odświeżanie tylko zmienionych danych</td>
+                    </tr>
+                    <tr>
+                        <td>JSX</td>
+                        <td>Pozwala łączyć kod HTML z JavaScriptem w jednym pliku, co przyspiesza tworzenie widoków</td>
+                    </tr>
+                    <tr>
+                        <td>Unidirectional Data Flow</td>
+                        <td>Dane płyną tylko w jednym kierunku, co ułatwia śledzenie błędów i przewidywanie zachowania aplikacji</td>
+                    </tr>
+                    <tr>
+                        <td>Ekosystem</td>
+                        <td>Jest bardzo lekki i elastyczny. Programista sam dobiera dodatkowe narzędzia według potrzeb projektu</td>
+                    </tr>
+                </table>
+        </section>
+
+        <section id="prawy">
+                <h2>Odnośniki:</h2>
+                    <a href="index.html">Strona główna</a><br><br>
+                    <a href="biblioteka_angular.html">biblioteka_angular</a>
+        </section>
+    
+</main>
+    <footer>
+        <p>Autor: Łabędzki Miłosz</p>
+    </footer>
+
+    <script>    
+        function tabela(){
+                let zaokr_tabeli=document.querySelector("#zaokr_tabeli").value;
+                document.querySelector("#tabelka").style.borderRadius=zaokr_tabeli+"px";
+        } 
+
+        function wyglad_tabeli(){
+            let wyglad = document.querySelector("#wyglad").value;
+            document.querySelector("#tabelka").style.borderStyle=wyglad;
+        }
+
+
+    </script>
+
+</body>
+</html>

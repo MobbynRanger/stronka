@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteki JS</title>
+    <link rel="stylesheet" href="styl4.css">
+    <script src="jquery.js"></script>
+    <script src="skrypt.js"></script>
+</head>
+<body>
+    <header><h1>Biblioteki JS</h1></header>
+    <main id="kontener">
+        <section id="lewy">
+                <h3>Edytor Wizualny</h3>
+                Zaokrąglenie tabeli:<br>
+                <input type="number" id="zaokr_tabeli" placeholder="%" oninput="tabela()"><br><br>
+                Zmiana kolorów sekcji:<br>
+
+                <button type="button" id="pomaranczowy">Pomarańczowy</button>
+                <button type="button" id="brazowy">Brązowy</button>
+                <button type="button" id="czerwony">Czerwony</button><br><br>
+
+                Zmiana wyglądu tabeli:<br>
+                <select id="wyglad" oninput="wyglad_tabeli()">
+                    <option id="ciagla" value="solid">ciągła</option>
+                    <option id="kreskowana" value="dashed">kreskowana</option>
+                    <option id="kropkowana" value="dotted">kropkowana</option>
+                </select>
+        </section>
+
+        <section id="srodek">
+                <table id="tabelka">
+                    <th colspan="2">Krótki opis</th>
+                    <tr>
+                        <td>Biblioteka JS</td>
+                        <td>Gotowy „zestaw narzędzi” i funkcji, które ktoś już napisał i przetestował, abyśmy my nie musieli robić tego od zera</td>
+                    </tr>
+                    <tr>
+                        <td>Oszczędność czasu</td>
+                        <td>Zamiast pisać 20 linii kodu w czystym JS, używasz jednej gotowej komendy z biblioteki</td>
+                    </tr>
+                    <tr>
+                        <td>Bezpieczeństwo</td>
+                        <td>Korzystasz z rozwiązań sprawdzonych przez miliony programistów, co minimalizuje ryzyko błędów w Twojej aplikacji</td>
+                    </tr>
+                    <tr>
+                        <td>Uproszczenie</td>
+                        <td>Trudne zadania (jak animacje, obsługa formularzy czy wykresy) stają się proste i logiczne</td>
+                    </tr>
+                    <tr>
+                        <td>Metafora klocków</td>
+                        <td>JavaScript to Twoje podstawowe klocki, a biblioteki to gotowe, złożone elementy (np. całe koła), które po prostu wpinasz</td>
+                    </tr>
+                </table>
+        </section>
+
+        <section id="prawy">
+                <h2>Odnośniki:</h2>
+                    <a href="biblioteka_angular.html">biblioteka_angular</a><br><br>
+                    <a href="biblioteka_reactJS.html">biblioteka_reactJS</a>
+        </section>
+    
+</main>
+    <footer>
+        <p>Autor: Łabędzki Miłosz</p>
+    </footer>
+
+    <script>    
+        function tabela(){
+                let zaokr_tabeli=document.querySelector("#zaokr_tabeli").value;
+                document.querySelector("#tabelka").style.borderRadius=zaokr_tabeli+"px";
+        } 
+
+        function wyglad_tabeli(){
+            let wyglad = document.querySelector("#wyglad").value;
+            document.querySelector("#tabelka").style.borderStyle=wyglad;
+        }
+
+
+    </script>
+
+</body>
+</html>
